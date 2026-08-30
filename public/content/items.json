@@ -1,0 +1,10 @@
+{
+  "items": [
+    {
+      "id": "moonleaf",
+      "name": "Moonleaf",
+      "description": "A cool, silver-green herb that grows beside old stones.",
+      "icon": "herb"
+    }
+  ]
+}

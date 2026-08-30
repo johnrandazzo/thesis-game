@@ -1,0 +1,66 @@
+{
+  "dialogues": [
+    {
+      "id": "gardener.intro",
+      "lines": [
+        {
+          "speaker": "Mara",
+          "text": "Perfect timing. My Moonleaf jar is empty, and the tea stall opens at dusk."
+        },
+        {
+          "speaker": "Mara",
+          "text": "There should be one in the old clearing. Follow the east path into the grove."
+        }
+      ]
+    },
+    {
+      "id": "gardener.directions",
+      "lines": [
+        {
+          "speaker": "Mara",
+          "text": "The grove gate is at the east end of this path. Look for the standing stones."
+        }
+      ]
+    },
+    {
+      "id": "gardener.waiting",
+      "lines": [
+        {
+          "speaker": "Mara",
+          "text": "You found the clearing. The Moonleaf grows just beyond the old stones."
+        }
+      ]
+    },
+    {
+      "id": "gardener.delivery",
+      "lines": [
+        {
+          "speaker": "Mara",
+          "text": "Fresh Moonleaf! This is exactly what I needed."
+        },
+        {
+          "speaker": "Mara",
+          "text": "Thank you. The first cup at the tea stall is yours."
+        }
+      ]
+    },
+    {
+      "id": "gardener.thanks",
+      "lines": [
+        {
+          "speaker": "Mara",
+          "text": "The tea smells wonderful. Come back when the lanterns are lit."
+        }
+      ]
+    },
+    {
+      "id": "gardener.default",
+      "lines": [
+        {
+          "speaker": "Mara",
+          "text": "Quiet paths have a way of leading to useful things."
+        }
+      ]
+    }
+  ]
+}

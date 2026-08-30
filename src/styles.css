@@ -1,0 +1,224 @@
+:root {
+  color: #f3edd7;
+  background: #101815;
+  font-family: "Trebuchet MS", system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 50% 20%, #2d4939 0, transparent 44rem),
+    #101815;
+}
+
+button,
+kbd {
+  font: inherit;
+}
+
+#app {
+  width: min(100% - 2rem, 900px);
+  padding: 1.5rem 0;
+}
+
+.titlebar,
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.titlebar {
+  margin-bottom: 0.75rem;
+}
+
+h1,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(2rem, 6vw, 3.25rem);
+  line-height: 0.95;
+  color: #fff6cf;
+  text-shadow: 0 3px 0 #5d4026;
+}
+
+.eyebrow,
+.hud-label {
+  color: #b9d48d;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.quiet-button {
+  border: 1px solid #8fab79;
+  border-radius: 999px;
+  padding: 0.55rem 0.85rem;
+  color: #e9f3d7;
+  background: #1b2a23;
+  cursor: pointer;
+}
+
+.quiet-button:hover,
+.quiet-button:focus-visible {
+  background: #2b4135;
+}
+
+#game-shell {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 6 / 5;
+  border: 4px solid #e4cf91;
+  border-radius: 18px;
+  background: #23372c;
+  box-shadow:
+    0 0 0 5px #5f432a,
+    0 24px 60px rgb(0 0 0 / 40%);
+}
+
+#game-container,
+#game-container canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+#game-container canvas {
+  display: block;
+  image-rendering: pixelated;
+}
+
+#hud {
+  position: absolute;
+  inset: 0.7rem 0.7rem auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.hud-card {
+  max-width: min(68%, 28rem);
+  border: 2px solid rgb(255 246 207 / 82%);
+  border-radius: 10px;
+  padding: 0.45rem 0.65rem;
+  color: #fff8dc;
+  background: rgb(18 31 25 / 88%);
+  box-shadow: 0 3px 0 rgb(67 47 30 / 75%);
+}
+
+.hud-card p {
+  margin-top: 0.15rem;
+  font-size: clamp(0.75rem, 2.2vw, 1rem);
+}
+
+.inventory-card {
+  text-align: right;
+}
+
+.dialogue {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  width: calc(100% - 2rem);
+  min-height: 24%;
+  border: 4px solid #fff2bd;
+  border-radius: 12px;
+  padding: 1rem 1.2rem 1.4rem;
+  color: #253128;
+  text-align: left;
+  background: #fff8dc;
+  box-shadow:
+    inset 0 0 0 3px #9bb77e,
+    0 7px 0 #4e3625;
+  cursor: pointer;
+}
+
+.dialogue-speaker,
+.dialogue-text {
+  display: block;
+}
+
+.dialogue-speaker {
+  margin-bottom: 0.3rem;
+  color: #486039;
+  font-weight: 900;
+}
+
+.dialogue-text {
+  max-width: 60ch;
+  font-family: Georgia, serif;
+  font-size: clamp(1rem, 2.8vw, 1.25rem);
+  line-height: 1.35;
+}
+
+.dialogue-next {
+  position: absolute;
+  right: 1rem;
+  bottom: 0.45rem;
+  color: #617350;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.controls {
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 0.9rem;
+  color: #cdd8c6;
+  font-size: 0.88rem;
+}
+
+kbd {
+  border: 1px solid #708474;
+  border-bottom-width: 3px;
+  border-radius: 4px;
+  padding: 0.08rem 0.32rem;
+  color: #f6f0d7;
+  background: #26372e;
+}
+
+.fatal-error {
+  max-width: 46rem;
+  margin: 3rem auto;
+  border: 2px solid #d77d63;
+  border-radius: 12px;
+  padding: 1rem;
+  color: #ffe3d6;
+  background: #3d201d;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 600px) {
+  #app {
+    width: min(100% - 1rem, 900px);
+    padding: 0.75rem 0;
+  }
+
+  .titlebar {
+    align-items: flex-end;
+  }
+
+  #game-shell {
+    border-width: 3px;
+    border-radius: 12px;
+  }
+}

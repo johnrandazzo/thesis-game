@@ -1,0 +1,39 @@
+{
+  "quests": [
+    {
+      "id": "herb_errand",
+      "title": "A Useful Herb",
+      "autoStart": true,
+      "objectives": [
+        {
+          "id": "ask",
+          "type": "talk",
+          "npcId": "gardener",
+          "text": "Ask Mara if she needs help."
+        },
+        {
+          "id": "find_grove",
+          "type": "visit",
+          "triggerId": "grove.clearing",
+          "text": "Find the old clearing in the eastern grove."
+        },
+        {
+          "id": "gather",
+          "type": "collect",
+          "itemId": "moonleaf",
+          "quantity": 1,
+          "text": "Collect a Moonleaf."
+        },
+        {
+          "id": "return",
+          "type": "deliver",
+          "npcId": "gardener",
+          "itemId": "moonleaf",
+          "quantity": 1,
+          "consume": true,
+          "text": "Bring the Moonleaf back to Mara."
+        }
+      ]
+    }
+  ]
+}

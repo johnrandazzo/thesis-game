@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#17251f" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <title>Grovebound</title>
+  </head>
+  <body>
+    <main id="app" aria-label="Grovebound exploration game">
+      <header class="titlebar">
+        <div>
+          <p class="eyebrow">A tiny woodland errand</p>
+          <h1>Grovebound</h1>
+        </div>
+        <button id="reset-progress" class="quiet-button" type="button">Reset progress</button>
+      </header>
+
+      <section id="game-shell">
+        <div id="game-container" aria-label="Game world"></div>
+
+        <aside id="hud" aria-live="polite">
+          <div class="hud-card">
+            <span class="hud-label">Objective</span>
+            <p id="objective-text">Loading…</p>
+          </div>
+          <div class="hud-card inventory-card">
+            <span class="hud-label">Satchel</span>
+            <p id="inventory-text">Empty</p>
+          </div>
+        </aside>
+
+        <button id="dialogue" class="dialogue" type="button" hidden>
+          <span id="dialogue-speaker" class="dialogue-speaker"></span>
+          <span id="dialogue-text" class="dialogue-text"></span>
+          <span class="dialogue-next">E / Space <span aria-hidden="true">▾</span></span>
+        </button>
+      </section>
+
+      <footer class="controls">
+        <span><kbd>WASD</kbd> / <kbd>Arrows</kbd> move</span>
+        <span><kbd>E</kbd> / <kbd>Space</kbd> interact</span>
+      </footer>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

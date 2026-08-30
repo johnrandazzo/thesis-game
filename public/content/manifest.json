@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "0.1.0",
+  "title": "Grovebound",
+  "tileSize": 32,
+  "viewport": { "width": 384, "height": 320 },
+  "playerSprite": "player",
+  "start": { "mapId": "village", "spawnId": "home" },
+  "assets": {
+    "images": [
+      { "id": "player", "file": "../assets/sprites/player.svg" },
+      { "id": "gardener", "file": "../assets/sprites/gardener.svg" },
+      { "id": "herb", "file": "../assets/sprites/herb.svg" }
+    ],
+    "tilesets": [
+      {
+        "id": "world",
+        "file": "../assets/tiles/world.svg",
+        "tileWidth": 32,
+        "tileHeight": 32
+      }
+    ]
+  },
+  "maps": [
+    { "id": "village", "file": "maps/village.tmj" },
+    { "id": "grove", "file": "maps/grove.tmj" }
+  ],
+  "itemsFile": "items.json",
+  "npcsFile": "npcs.json",
+  "questsFile": "quests.json",
+  "dialogueFiles": ["dialogue/gardener.json"]
+}

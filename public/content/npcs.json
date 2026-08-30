@@ -1,0 +1,62 @@
+{
+  "npcs": [
+    {
+      "id": "gardener",
+      "name": "Mara",
+      "sprite": "gardener",
+      "interactions": [
+        {
+          "when": [
+            {
+              "type": "objectiveActive",
+              "questId": "herb_errand",
+              "objectiveId": "ask"
+            }
+          ],
+          "dialogueId": "gardener.intro"
+        },
+        {
+          "when": [
+            {
+              "type": "objectiveActive",
+              "questId": "herb_errand",
+              "objectiveId": "find_grove"
+            }
+          ],
+          "dialogueId": "gardener.directions"
+        },
+        {
+          "when": [
+            {
+              "type": "objectiveActive",
+              "questId": "herb_errand",
+              "objectiveId": "gather"
+            }
+          ],
+          "dialogueId": "gardener.waiting"
+        },
+        {
+          "when": [
+            {
+              "type": "objectiveActive",
+              "questId": "herb_errand",
+              "objectiveId": "return"
+            }
+          ],
+          "dialogueId": "gardener.delivery"
+        },
+        {
+          "when": [
+            {
+              "type": "questStatus",
+              "questId": "herb_errand",
+              "status": "completed"
+            }
+          ],
+          "dialogueId": "gardener.thanks"
+        },
+        { "dialogueId": "gardener.default" }
+      ]
+    }
+  ]
+}

@@ -59,19 +59,27 @@ Only mutable progress is stored in `localStorage`: player location/facing, inven
 
 ## Repository and publication model
 
-`main` is the working branch. GitHub CI installs the locked dependencies with
-`npm ci` and runs the complete build for pushes and pull requests.
+`main` is the working branch. The normal publishing loop is:
 
-`published` is a fast-forward-only pointer to the last commit intentionally
-published at `https://randazzo.computer/irena/`. Do not edit, merge into, rewind,
-or force-push that branch. To publish the current tip of `main`, open GitHub's
-**Actions** tab, choose **Publish to randazzo.computer**, and select **Run
-workflow** from `main`.
+1. commit changes and push `main`
+2. GitHub automatically installs the locked dependencies with `npm ci` and runs
+   the complete game check and build
+3. passing changes become live at `https://randazzo.computer/irena/`
 
-The publication workflow validates the selected commit before moving
-`published`. It then invokes the Cloudflare Pages Deploy Hook and waits until
-the deployed provenance file reports the same game commit. A failed validation
-does not move `published` or trigger a deployment.
+`published` is a fast-forward-only pointer to the last validated commit selected
+for publication. Do not edit, merge into, rewind, or force-push that branch. If
+validation fails, `published` does not move, Cloudflare is not triggered, and the
+existing published game remains live.
+
+After validation, the publication workflow moves `published`, invokes the
+Cloudflare Pages Deploy Hook, and waits until the deployed provenance file
+reports the same game commit. If `main` changes while an older run is validating,
+the older run stops without publishing; the newest pending run proceeds next.
+
+The manual **Publish to randazzo.computer** action is only an emergency retry for
+a temporary Deploy Hook, Cloudflare build, or provenance-check failure. Run it
+from `main`; it is not part of the normal publishing loop. Pull requests targeting
+`main` run the same complete validation suite without publishing.
 
 Repository administrators must configure the GitHub environment
 `randazzo-computer-production` with:
